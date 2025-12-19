@@ -1,0 +1,28 @@
+# Aegis Ignore Patterns
+
+# Environment (IMPORTANT: Never commit API keys!)
+.env
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Data (local development)
+data/*.db
+data/chroma/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,4 @@
+# Data directory for Aegis
+# This directory stores:
+# - SQLite checkpoint database
+# - ChromaDB vector store (when enabled)
