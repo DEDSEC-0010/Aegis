@@ -25,12 +25,10 @@ services:
       - key: HOST
         value: "0.0.0.0"
     healthCheckPath: /
-    plan: free
 
   # Frontend - Next.js Static Site
-  - type: web
+  - type: static_site
     name: aegis-frontend
-    runtime: static
     rootDir: ./frontend
     buildCommand: npm install && npm run build
     staticPublishPath: ./out
@@ -38,10 +36,7 @@ services:
       - key: NODE_VERSION
         value: "20.10.0"
       - key: NEXT_PUBLIC_API_URL
-        fromService:
-          name: aegis-backend
-          type: web
-          property: host
+        sync: false  # Set manually after backend deploys
     headers:
       - path: /*
         name: X-Frame-Options
@@ -50,4 +45,3 @@ services:
       - type: rewrite
         source: /*
         destination: /index.html
-    plan: free
