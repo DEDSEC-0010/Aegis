@@ -153,3 +153,4 @@ aegis/
 - Python 3.11+
 - Node.js 24+
 - Google Gemini API key
+
