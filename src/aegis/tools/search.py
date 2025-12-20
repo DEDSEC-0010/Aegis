@@ -1,7 +1,7 @@
 """Web Search Tool - DuckDuckGo integration for grounded research."""
 
 from langchain_core.tools import tool
-from ddgs import DDGS
+from duckduckgo_search import DDGS
 
 
 @tool
