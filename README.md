@@ -4,19 +4,52 @@
 
 A multi-agent AI system for proactive market research, quantitative analysis, and strategic synthesis.
 
-## Architecture
+## System Architecture
 
+```mermaid
+flowchart LR
+    subgraph Input
+        U[User Query]
+    end
+    
+    subgraph Agents
+        R[🔍 Researcher]
+        A[📊 Analyst]
+        C[🔎 Critic]
+        S[📝 Strategist]
+    end
+    
+    subgraph Output
+        F[Final Report]
+    end
+    
+    U --> R
+    R --> A
+    A --> C
+    C -->|Approved| S
+    C -->|Data Missing| R
+    C -->|Math Error| A
+    S --> F
 ```
-┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
-│  Researcher │───▶│   Analyst   │───▶│   Critic    │───▶│  Strategist │
-│  (Search)   │    │ (Code Exec) │    │  (Review)   │    │ (Synthesis) │
-└─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
-                          │                  │
-                          ▼                  ▼
-                   ┌──────┴──────────────────┴──────┐
-                   │     Retry Loop (if rejected)   │
-                   └────────────────────────────────┘
-```
+
+### Agent Pipeline
+
+| Agent | Model | Role | Tools |
+|-------|-------|------|-------|
+| **Researcher** | `gemini-2.5-flash-lite` | Gather comprehensive information | Web Search, News Search |
+| **Analyst** | `gemini-2.5-flash` | Quantitative analysis & calculations | Market Data, Stock Info, Code Execution |
+| **Critic** | `gemini-3-flash` | Quality assurance & validation | - |
+| **Strategist** | `gemini-2.5-flash` | Strategic synthesis & recommendations | - |
+
+### Rate Limit Management
+
+The system distributes API calls across multiple models to maximize throughput:
+
+| Model | RPM | Delay |
+|-------|-----|-------|
+| gemini-2.5-flash-lite | 10 | 7s |
+| gemini-2.5-flash | 5 | 15s |
+| gemini-3-flash | 5 | 15s |
 
 ## Quick Start
 
@@ -32,6 +65,15 @@ pip install -e .
 ```bash
 cp .env.example .env
 # Edit .env with your Google Gemini API key
+```
+
+Required environment variables:
+```env
+GOOGLE_API_KEY=your_gemini_api_key
+GEMINI_MODEL_RESEARCHER=gemini-2.5-flash-lite
+GEMINI_MODEL_ANALYST=gemini-2.5-flash
+GEMINI_MODEL_CRITIC=gemini-3-flash
+GEMINI_MODEL_STRATEGIST=gemini-2.5-flash
 ```
 
 ### 3. Get Gemini API Key (free)
