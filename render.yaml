@@ -13,7 +13,7 @@ services:
       - key: PYTHON_VERSION
         value: "3.11.0"
       - key: GOOGLE_API_KEY
-        sync: false  # Set manually in Render dashboard
+        sync: false
       - key: GEMINI_MODEL_RESEARCHER
         value: gemini-2.5-flash-lite
       - key: GEMINI_MODEL_ANALYST
@@ -27,7 +27,8 @@ services:
     healthCheckPath: /
 
   # Frontend - Next.js Static Site
-  - type: static_site
+  - type: web
+    runtime: static
     name: aegis-frontend
     rootDir: ./frontend
     buildCommand: npm install && npm run build
@@ -36,7 +37,7 @@ services:
       - key: NODE_VERSION
         value: "20.10.0"
       - key: NEXT_PUBLIC_API_URL
-        sync: false  # Set manually after backend deploys
+        sync: false
     headers:
       - path: /*
         name: X-Frame-Options
