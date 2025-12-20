@@ -80,7 +80,7 @@ Remember: Every number you present must be traceable to either a tool result or 
 def create_analyst_agent():
     """Create and return the Analyst agent with tools."""
     model = ChatGoogleGenerativeAI(
-        model=os.getenv("GEMINI_MODEL_FAST", "gemini-2.0-flash"),
+        model=os.getenv("GEMINI_MODEL_ANALYST", "gemini-2.5-flash"),
         temperature=0.1,  # Low temperature for precise, deterministic outputs
     )
     

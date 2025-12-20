@@ -91,9 +91,9 @@ All quantitative claims are derived from code-verified calculations.*
 
 def create_strategist_agent():
     """Create and return the Strategist agent."""
-    # Use the most capable model for strategic synthesis
+    # Use dedicated model for strategic synthesis
     model = ChatGoogleGenerativeAI(
-        model=os.getenv("GEMINI_MODEL_REASONING", "gemini-2.5-pro"),
+        model=os.getenv("GEMINI_MODEL_STRATEGIST", "gemini-2.5-flash"),
         temperature=0.4,  # Slightly higher for creative synthesis
     )
     return model

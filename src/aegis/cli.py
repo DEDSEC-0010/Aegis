@@ -64,13 +64,66 @@ def run_research(objective: str):
     print("=" * 60)
 
 
+def run_evaluation(dataset_path: str = None):
+    """Run evaluation on a dataset or quick demo."""
+    from aegis.evaluation import run_quick_eval
+    from aegis.evaluation.evaluators import get_langsmith_status
+    
+    print("=" * 60)
+    print("🎯 AEGIS EVALUATION PIPELINE")
+    print("=" * 60)
+    
+    # Show LangSmith status
+    status = get_langsmith_status()
+    print(f"\n📊 LangSmith Tracing: {'✅ Enabled' if status['tracing_enabled'] else '❌ Disabled'}")
+    if not status['tracing_enabled']:
+        print("   To enable: Set LANGCHAIN_TRACING_V2=true and LANGCHAIN_API_KEY in .env")
+    
+    if dataset_path:
+        from aegis.evaluation.datasets import load_dataset
+        from aegis.evaluation.evaluators import GeminiJudgeEvaluator
+        from aegis.evaluation.metrics import generate_report
+        
+        print(f"\n📁 Loading dataset: {dataset_path}")
+        dataset = load_dataset(dataset_path)
+        print(f"   Found {len(dataset.cases)} cases")
+        
+        judge = GeminiJudgeEvaluator()
+        metrics_list = []
+        
+        for case in dataset.cases:
+            if case.actual_output:
+                print(f"\n   Evaluating: {case.case_id}...")
+                metrics = judge.evaluate_case(case)
+                metrics_list.append(metrics)
+                print(f"   ✅ Score: {metrics.gemini_overall:.2f}")
+            else:
+                print(f"   ⏭️  Skipping {case.case_id} (no output)")
+        
+        if metrics_list:
+            print("\n" + generate_report(metrics_list))
+    else:
+        print("\n🔬 Running quick evaluation demo...")
+        run_quick_eval()
+
+
 def main():
     """Main CLI entry point."""
     if len(sys.argv) < 2:
-        print("Usage: python -m aegis.cli <research objective>")
-        print("\nExample:")
+        print("Usage:")
+        print("  python -m aegis.cli <research objective>")
+        print("  python -m aegis.cli eval [dataset_path]")
+        print("\nExamples:")
         print('  python -m aegis.cli "Analyze NVIDIA stock performance"')
+        print('  python -m aegis.cli eval')
+        print('  python -m aegis.cli eval ./data/eval/my_dataset.json')
         sys.exit(1)
+    
+    # Handle eval subcommand
+    if sys.argv[1] == "eval":
+        dataset_path = sys.argv[2] if len(sys.argv) > 2 else None
+        run_evaluation(dataset_path)
+        return
     
     # Check for API key
     if not os.getenv("GOOGLE_API_KEY"):
@@ -87,3 +140,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

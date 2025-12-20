@@ -95,9 +95,9 @@ Specify exactly what needs to be recalculated.
 
 def create_critic_agent():
     """Create and return the Critic agent."""
-    # Use the more capable model for critical evaluation
+    # Use dedicated model for critical evaluation
     model = ChatGoogleGenerativeAI(
-        model=os.getenv("GEMINI_MODEL_REASONING", "gemini-2.5-pro"),
+        model=os.getenv("GEMINI_MODEL_CRITIC", "gemini-3-flash"),
         temperature=0.2,
     )
     return model

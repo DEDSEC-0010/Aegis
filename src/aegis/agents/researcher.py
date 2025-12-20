@@ -65,7 +65,7 @@ Remember: The Analyst and Critic will build on your work. Give them rich source 
 def create_researcher_agent():
     """Create and return the Researcher agent with tools."""
     model = ChatGoogleGenerativeAI(
-        model=os.getenv("GEMINI_MODEL_FAST", "gemini-2.0-flash"),
+        model=os.getenv("GEMINI_MODEL_RESEARCHER", "gemini-2.5-flash-lite"),
         temperature=0.3,
     )
     

@@ -8,21 +8,29 @@ Start -> Researcher -> Analyst -> Critic -> (Conditional) -> Strategist/Loop -> 
 import time
 from typing import Literal
 from langgraph.graph import StateGraph, END
-from langgraph.checkpoint.sqlite import SqliteSaver
 from aegis.state import AegisState
 from aegis.agents.researcher import researcher_agent
 from aegis.agents.analyst import analyst_agent
 from aegis.agents.critic import critic_agent
 from aegis.agents.strategist import strategist_agent
 
-# Delay between agent calls (seconds) - helps with API rate limits
-AGENT_DELAY_SECONDS = 5  # Minimal delay for paid tier
+# Per-agent delay configuration (seconds) based on model RPM limits
+# gemini-2.5-flash-lite: 10 RPM -> 6s base + 1s buffer = 7s
+# gemini-2.5-flash: 5 RPM -> 12s base + 3s buffer = 15s
+# gemini-3-flash: 5 RPM -> 12s base + 3s buffer = 15s
+AGENT_DELAYS = {
+    "researcher": 7,    # gemini-2.5-flash-lite (10 RPM)
+    "analyst": 15,      # gemini-2.5-flash (5 RPM)
+    "critic": 15,       # gemini-3-flash (5 RPM)
+    "strategist": 15,   # gemini-2.5-flash (5 RPM)
+}
 
 
-def with_delay(agent_fn, delay_seconds: int = AGENT_DELAY_SECONDS):
-    """Wrap an agent function to add a delay before execution."""
+def with_delay(agent_fn, agent_name: str):
+    """Wrap an agent function to add model-specific delay before execution."""
+    delay_seconds = AGENT_DELAYS.get(agent_name, 15)
     def wrapper(state: AegisState) -> dict:
-        print(f"   ⏳ Waiting {delay_seconds}s for rate limit...")
+        print(f"   [DELAY] Waiting {delay_seconds}s for {agent_name} ({agent_fn.__name__}) rate limit...")
         time.sleep(delay_seconds)
         return agent_fn(state)
     return wrapper
@@ -57,13 +65,13 @@ def route_after_critic(state: AegisState) -> Literal["researcher", "analyst", "s
         return "strategist"
 
 
-def create_aegis_graph(checkpoint_path: str | None = None, use_delays: bool = True):
+def create_aegis_graph(checkpointer=None, use_delays: bool = True):
     """
     Create the Aegis agent graph with optional checkpointing.
     
     Args:
-        checkpoint_path: Path to SQLite database for checkpointing.
-                        If None, no checkpointing is used.
+        checkpointer: An optional checkpointer instance (e.g., SqliteSaver).
+                     If None, no checkpointing is used.
         use_delays: If True, add delays between agent calls for rate limiting.
     
     Returns:
@@ -74,10 +82,10 @@ def create_aegis_graph(checkpoint_path: str | None = None, use_delays: bool = Tr
     
     # Wrap agents with delays if needed (for API rate limiting)
     if use_delays:
-        researcher = with_delay(researcher_agent)
-        analyst = with_delay(analyst_agent)
-        critic = with_delay(critic_agent)
-        strategist = with_delay(strategist_agent)
+        researcher = with_delay(researcher_agent, "researcher")
+        analyst = with_delay(analyst_agent, "analyst")
+        critic = with_delay(critic_agent, "critic")
+        strategist = with_delay(strategist_agent, "strategist")
     else:
         researcher = researcher_agent
         analyst = analyst_agent
@@ -114,9 +122,8 @@ def create_aegis_graph(checkpoint_path: str | None = None, use_delays: bool = Tr
     # Strategist -> End
     graph.add_edge("strategist", END)
     
-    # Compile with optional checkpointing
-    if checkpoint_path:
-        checkpointer = SqliteSaver.from_conn_string(checkpoint_path)
+    # Compile with optional checkpointer
+    if checkpointer:
         return graph.compile(checkpointer=checkpointer)
     
     return graph.compile()

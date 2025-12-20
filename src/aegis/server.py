@@ -31,11 +31,11 @@ tasks_store: dict = {}
 async def lifespan(app: FastAPI):
     """Application lifespan handler."""
     # Startup
-    print("🚀 Aegis Intelligence System starting...")
-    print(f"   Using Groq model: {os.getenv('GROQ_MODEL_FAST', 'llama-3.1-8b-instant')}")
+    print("[AEGIS] Intelligence System starting...")
+    print(f"   Using Gemini model: {os.getenv('GEMINI_MODEL', 'gemini-1.5-flash')}")
     yield
     # Shutdown
-    print("👋 Aegis shutting down...")
+    print("[AEGIS] Shutting down...")
 
 
 app = FastAPI(
@@ -96,33 +96,38 @@ def run_research_task(task_id: str, objective: str):
     try:
         tasks_store[task_id]["status"] = "running"
         
-        # Create the graph
-        checkpoint_path = os.getenv("CHECKPOINT_DB_PATH", "./data/checkpoints.db")
-        graph = create_aegis_graph(checkpoint_path)
-        
         # Create initial state
         initial_state = create_initial_state(objective)
         
-        # Run the graph
-        config = {"configurable": {"thread_id": task_id}}
-        final_state = None
+        # Run the graph with proper checkpointer context
+        checkpoint_path = os.getenv("CHECKPOINT_DB_PATH", "./data/checkpoints.db")
         
-        for state in graph.stream(initial_state, config):
-            # Update task store with progress
-            if state:
-                node_name = list(state.keys())[0]
-                node_state = state[node_name]
-                tasks_store[task_id]["current_node"] = node_name
-                if "iteration_count" in node_state:
-                    tasks_store[task_id]["iteration_count"] = node_state["iteration_count"]
-                if "critic_verdict" in node_state:
-                    tasks_store[task_id]["critic_verdict"] = node_state["critic_verdict"]
-                if "critic_feedback" in node_state:
-                    tasks_store[task_id]["critic_feedback"] = node_state["critic_feedback"]
-                if "final_report" in node_state:
-                    tasks_store[task_id]["final_report"] = node_state["final_report"]
-                    
-                final_state = node_state
+        # Use SqliteSaver as context manager
+        from langgraph.checkpoint.sqlite import SqliteSaver
+        with SqliteSaver.from_conn_string(checkpoint_path) as checkpointer:
+            # Create the graph with the checkpointer
+            graph = create_aegis_graph(checkpointer=checkpointer)
+            
+            # Run the graph
+            config = {"configurable": {"thread_id": task_id}}
+            final_state = None
+            
+            for state in graph.stream(initial_state, config):
+                # Update task store with progress
+                if state:
+                    node_name = list(state.keys())[0]
+                    node_state = state[node_name]
+                    tasks_store[task_id]["current_node"] = node_name
+                    if "iteration_count" in node_state:
+                        tasks_store[task_id]["iteration_count"] = node_state["iteration_count"]
+                    if "critic_verdict" in node_state:
+                        tasks_store[task_id]["critic_verdict"] = node_state["critic_verdict"]
+                    if "critic_feedback" in node_state:
+                        tasks_store[task_id]["critic_feedback"] = node_state["critic_feedback"]
+                    if "final_report" in node_state:
+                        tasks_store[task_id]["final_report"] = node_state["final_report"]
+                        
+                    final_state = node_state
         
         tasks_store[task_id]["status"] = "completed"
         

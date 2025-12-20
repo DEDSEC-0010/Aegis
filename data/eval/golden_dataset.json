@@ -1,0 +1,70 @@
+{
+    "name": "aegis_golden_v1",
+    "description": "Sample golden dataset for Aegis evaluation testing",
+    "version": "1.0",
+    "created_at": "2024-12-20T00:00:00",
+    "cases": [
+        {
+            "case_id": "finance_001",
+            "research_objective": "Analyze Apple (AAPL) stock performance and provide investment recommendation",
+            "expected_sources": [],
+            "expected_key_points": [
+                "Current stock price and recent trend",
+                "Revenue and earnings growth",
+                "Market position and competition",
+                "Risk factors",
+                "Buy/Hold/Sell recommendation with reasoning"
+            ],
+            "expected_answer": "",
+            "actual_output": "",
+            "actual_sources": [],
+            "agent_states": {},
+            "created_at": "2024-12-20T00:00:00",
+            "tags": [
+                "finance",
+                "stock_analysis"
+            ]
+        },
+        {
+            "case_id": "market_002",
+            "research_objective": "What are the key trends in the AI chip market for 2024?",
+            "expected_sources": [],
+            "expected_key_points": [
+                "Major players (NVIDIA, AMD, Intel, custom silicon)",
+                "Market size and growth projections",
+                "Key technological developments",
+                "Supply chain considerations"
+            ],
+            "expected_answer": "",
+            "actual_output": "",
+            "actual_sources": [],
+            "agent_states": {},
+            "created_at": "2024-12-20T00:00:00",
+            "tags": [
+                "market_research",
+                "technology"
+            ]
+        },
+        {
+            "case_id": "company_003",
+            "research_objective": "Compare Tesla and BYD electric vehicle strategies",
+            "expected_sources": [],
+            "expected_key_points": [
+                "Market share comparison",
+                "Technology and battery approach",
+                "Geographic focus",
+                "Financial performance",
+                "Future outlook"
+            ],
+            "expected_answer": "",
+            "actual_output": "",
+            "actual_sources": [],
+            "agent_states": {},
+            "created_at": "2024-12-20T00:00:00",
+            "tags": [
+                "company_analysis",
+                "automotive"
+            ]
+        }
+    ]
+}
