@@ -258,6 +258,12 @@ body {
   background: rgba(255, 255, 255, 0.02);
 }
 
+.task-item:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: -2px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
 .task-header {
   display: flex;
   align-items: center;

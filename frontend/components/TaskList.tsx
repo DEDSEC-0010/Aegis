@@ -44,12 +44,21 @@ export default function TaskList({ tasks, onSelectTask, selectedTaskId }: TaskLi
     }
 
     return (
-        <div className="task-list">
+        <div className="task-list" role="listbox" aria-label="Research Tasks">
             {tasks.map((task) => (
                 <div
                     key={task.task_id}
                     className={`task-item ${selectedTaskId === task.task_id ? 'selected' : ''}`}
                     onClick={() => onSelectTask(task.task_id)}
+                    role="option"
+                    tabIndex={0}
+                    aria-selected={selectedTaskId === task.task_id}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            onSelectTask(task.task_id);
+                        }
+                    }}
                 >
                     <div className="task-header">
                         <div className={`task-status-dot ${task.status}`} />
