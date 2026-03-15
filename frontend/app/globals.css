@@ -126,6 +126,18 @@ body {
   gap: var(--space-lg);
 }
 
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+
+.sidebar-nav a:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+}
+
 .nav-icon {
   width: 20px;
   height: 20px;
@@ -251,11 +263,17 @@ body {
   padding: var(--space-lg);
   border-bottom: var(--border-style);
   cursor: pointer;
-  transition: background var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
-.task-item:hover {
+.task-item:hover,
+.task-item:focus-visible {
   background: rgba(255, 255, 255, 0.02);
+  outline: none;
+}
+
+.task-item:focus-visible {
+  box-shadow: inset 2px 0 0 var(--fg);
 }
 
 .task-header {
