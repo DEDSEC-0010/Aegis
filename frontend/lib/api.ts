@@ -8,6 +8,7 @@ export interface Task {
     objective: string;
     created_at: string;
     iteration_count: number;
+    current_node?: string;
     critic_verdict?: string;
     critic_feedback?: string[];
     final_report?: string;

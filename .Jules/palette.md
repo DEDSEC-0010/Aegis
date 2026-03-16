@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessible Icon-Only Navigation
+**Learning:** Next.js SVG icon-only navigation elements inside sidebars or navigational areas need explicit `aria-label`s on their wrapper link components to remain accessible for screen reader users and to satisfy strict keyboard accessibility policies.
+**Action:** When creating or refactoring `<a>` tags to `<Link>` components in Next.js for icon-only navigation, always ensure an `aria-label` attribute accurately describing the destination or action is present.
