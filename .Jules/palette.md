@@ -1,0 +1,3 @@
+## 2024-05-24 - Icon-Only Navigation Accessibility in Next.js
+**Learning:** When using Next.js `<Link>` components for icon-only navigation elements (like SVGs in sidebars), screen readers may read the raw SVG content or provide no context if not handled properly. This creates an unnavigable experience for assistive technology users.
+**Action:** Always wrap SVGs in a `<Link>` component that includes an explicit `aria-label` describing the destination, and add `aria-hidden="true"` to the inner `<svg>` element itself to hide the complex path data from screen readers. Combine this with explicit `:focus-visible` styling on the `<Link>` element for robust keyboard navigation support.
