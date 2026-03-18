@@ -126,6 +126,16 @@ body {
   gap: var(--space-lg);
 }
 
+.sidebar-nav a {
+  display: flex;
+  border-radius: 4px; /* for outline shape */
+}
+
+.sidebar-nav a:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+}
+
 .nav-icon {
   width: 20px;
   height: 20px;
