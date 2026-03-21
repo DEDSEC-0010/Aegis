@@ -107,6 +107,7 @@ export default function Home() {
   }, []);
 
   // Get current agent from selected task
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const currentAgent = selectedTask ? nodeToAgent((selectedTask as any).current_node || '') : undefined;
 
   return (
