@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility improvements for icon-only Next.js Links
+**Learning:** Next.js `<Link>` components Wrapping SVG icons without text need explicit `aria-label`s on the Link, and `aria-hidden="true"` on the SVG to prevent screen readers from reading raw SVG data, providing a proper accessible name.
+**Action:** When creating icon-only navigation links using `next/link`, always include `aria-label` on the `<Link>` element and `aria-hidden="true"` on the child `<svg>` element.
