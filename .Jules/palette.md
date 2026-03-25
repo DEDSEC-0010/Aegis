@@ -1,0 +1,3 @@
+## 2024-03-25 - Sidebar Icon Accessibility
+**Learning:** Next.js `<Link>` components wrapping raw SVGs need both `aria-label` on the Link and `aria-hidden="true"` on the SVG to prevent redundant and confusing screen reader announcements.
+**Action:** When creating icon-only Next.js `<Link>` components, always add an explicit `aria-label` to the `<Link>` and `aria-hidden="true"` to the inner `<svg>` element.
