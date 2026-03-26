@@ -50,6 +50,14 @@ export default function TaskList({ tasks, onSelectTask, selectedTaskId }: TaskLi
                     key={task.task_id}
                     className={`task-item ${selectedTaskId === task.task_id ? 'selected' : ''}`}
                     onClick={() => onSelectTask(task.task_id)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            onSelectTask(task.task_id);
+                        }
+                    }}
                 >
                     <div className="task-header">
                         <div className={`task-status-dot ${task.status}`} />
