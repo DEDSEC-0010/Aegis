@@ -107,7 +107,8 @@ export default function Home() {
   }, []);
 
   // Get current agent from selected task
-  const currentAgent = selectedTask ? nodeToAgent((selectedTask as any).current_node || '') : undefined;
+  // @ts-expect-error - current_node is not in Task type but is returned by API
+  const currentAgent = selectedTask ? nodeToAgent(selectedTask.current_node || '') : undefined;
 
   return (
     <div className="app-layout">
