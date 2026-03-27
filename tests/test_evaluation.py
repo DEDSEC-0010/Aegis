@@ -157,7 +157,7 @@ class TestAggregateMetrics:
         
         result = aggregate_metrics(metrics_list)
         assert result["count"] == 2
-        assert result["relevancy_score"]["mean"] == 0.85
+        assert abs(result["relevancy_score"]["mean"] - 0.85) < 1e-6
         assert result["relevancy_score"]["min"] == 0.80
         assert result["relevancy_score"]["max"] == 0.90
     
