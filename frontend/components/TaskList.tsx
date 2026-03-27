@@ -39,6 +39,9 @@ export default function TaskList({ tasks, onSelectTask, selectedTaskId }: TaskLi
         return (
             <div className="empty-state">
                 <span className="empty-state-text">No research tasks yet</span>
+                <p className="empty-state-text" style={{ marginTop: '8px', opacity: 0.7 }}>
+                    Enter a research objective above to begin.
+                </p>
             </div>
         );
     }

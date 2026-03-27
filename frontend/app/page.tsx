@@ -107,6 +107,7 @@ export default function Home() {
   }, []);
 
   // Get current agent from selected task
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const currentAgent = selectedTask ? nodeToAgent((selectedTask as any).current_node || '') : undefined;
 
   return (
@@ -118,7 +119,7 @@ export default function Home() {
         <ResearchInput onSubmit={handleSubmit} isLoading={isLoading} />
 
         {error && (
-          <div className="section" style={{ color: '#ff6b6b', fontSize: '0.75rem' }}>
+          <div className="section" style={{ color: '#ff6b6b', fontSize: '0.75rem' }} role="alert" aria-live="assertive">
             {error}
           </div>
         )}
