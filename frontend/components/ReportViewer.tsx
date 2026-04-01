@@ -78,6 +78,7 @@ export default function ReportViewer({ objective, report, taskId, onBack }: Repo
                             onClick={handleCopy}
                             className="submit-button"
                             style={{ margin: 0 }}
+                            aria-live="polite"
                         >
                             {copied ? '✓ Copied!' : '📋 Copy'}
                         </button>
@@ -86,6 +87,7 @@ export default function ReportViewer({ objective, report, taskId, onBack }: Repo
                             className="submit-button"
                             style={{ margin: 0 }}
                             disabled={downloading}
+                            aria-live="polite"
                         >
                             {downloading ? '⏳ Generating...' : '📄 Download PDF'}
                         </button>
