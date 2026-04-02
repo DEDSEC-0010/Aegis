@@ -41,6 +41,7 @@ export default function ResearchInput({ onSubmit, isLoading = false }: ResearchI
                     type="submit"
                     className="submit-button"
                     disabled={!objective.trim() || isLoading}
+                    aria-live="polite"
                 >
                     {isLoading ? 'Processing...' : 'Initiate Research'}
                 </button>
