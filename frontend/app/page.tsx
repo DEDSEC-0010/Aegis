@@ -107,7 +107,7 @@ export default function Home() {
   }, []);
 
   // Get current agent from selected task
-  const currentAgent = selectedTask ? nodeToAgent((selectedTask as any).current_node || '') : undefined;
+  const currentAgent = selectedTask ? nodeToAgent((selectedTask as Record<string, unknown>).current_node as string || '') : undefined;
 
   return (
     <div className="app-layout">
