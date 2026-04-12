@@ -155,9 +155,10 @@ class TestAggregateMetrics:
             EvalMetrics(relevancy_score=0.90, faithfulness_score=0.95),
         ]
         
+        import math
         result = aggregate_metrics(metrics_list)
         assert result["count"] == 2
-        assert result["relevancy_score"]["mean"] == 0.85
+        assert math.isclose(result["relevancy_score"]["mean"], 0.85, rel_tol=1e-9)
         assert result["relevancy_score"]["min"] == 0.80
         assert result["relevancy_score"]["max"] == 0.90
     
