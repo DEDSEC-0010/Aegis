@@ -12,6 +12,7 @@ export interface Task {
     critic_feedback?: string[];
     final_report?: string;
     error?: string;
+    current_node?: string;
 }
 
 export interface TaskListItem {
