@@ -27,10 +27,27 @@ export default function Home() {
   const [showReport, setShowReport] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const fetchTasks = useCallback(async () => {
+    try {
+      const response = await listTasks();
+      // Fetch full details for each task
+      const fullTasks = await Promise.all(
+        response.tasks.map(t => getTaskStatus(t.task_id))
+      );
+      setTasks(fullTasks.sort((a, b) =>
+        new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+      ));
+    } catch (err) {
+      console.error('Failed to fetch tasks:', err);
+    }
+  }, []);
+
   // Fetch all tasks on mount
   useEffect(() => {
-    fetchTasks();
-  }, []);
+    (async () => {
+      await fetchTasks();
+    })();
+  }, [fetchTasks]);
 
   // Poll for task updates when there are running tasks
   useEffect(() => {
@@ -57,21 +74,6 @@ export default function Home() {
 
     return () => clearInterval(interval);
   }, [tasks, selectedTaskId]);
-
-  const fetchTasks = async () => {
-    try {
-      const response = await listTasks();
-      // Fetch full details for each task
-      const fullTasks = await Promise.all(
-        response.tasks.map(t => getTaskStatus(t.task_id))
-      );
-      setTasks(fullTasks.sort((a, b) =>
-        new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
-      ));
-    } catch (err) {
-      console.error('Failed to fetch tasks:', err);
-    }
-  };
 
   const handleSubmit = async (objective: string) => {
     setIsLoading(true);
@@ -107,7 +109,7 @@ export default function Home() {
   }, []);
 
   // Get current agent from selected task
-  const currentAgent = selectedTask ? nodeToAgent((selectedTask as any).current_node || '') : undefined;
+  const currentAgent = selectedTask ? nodeToAgent(selectedTask.current_node || '') : undefined;
 
   return (
     <div className="app-layout">
