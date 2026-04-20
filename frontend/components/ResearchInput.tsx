@@ -32,6 +32,7 @@ export default function ResearchInput({ onSubmit, isLoading = false }: ResearchI
                     type="text"
                     className="research-input"
                     placeholder="Enter research objective"
+                    aria-label="Research objective"
                     value={objective}
                     onChange={(e) => setObjective(e.target.value)}
                     onKeyDown={handleKeyDown}
@@ -40,6 +41,8 @@ export default function ResearchInput({ onSubmit, isLoading = false }: ResearchI
                 <button
                     type="submit"
                     className="submit-button"
+                    aria-live="polite"
+                    aria-busy={isLoading}
                     disabled={!objective.trim() || isLoading}
                 >
                     {isLoading ? 'Processing...' : 'Initiate Research'}
