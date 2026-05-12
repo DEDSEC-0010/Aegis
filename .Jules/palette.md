@@ -1,3 +1,7 @@
 ## 2024-05-24 - Task List Keyboard Accessibility
 **Learning:** When using `div` elements for interactive items (like the task list items in this app), they natively lack keyboard focus and interaction events. While adding `onClick` makes them work for mouse users, keyboard users are left out. We must explicitly add `role="button"`, `tabIndex={0}`, and an `onKeyDown` handler to simulate native button accessibility. In addition, providing a clear `:focus-visible` state is crucial for visual feedback during keyboard navigation.
 **Action:** Always ensure that custom interactive components (non-native buttons/links) implement full keyboard event handlers (`Enter`/`Space`) and explicit visual focus states alongside standard ARIA roles.
+
+## 2024-05-24 - Dynamic Submit Buttons and Missing Labels
+**Learning:** In forms where an input element relies on placeholder text instead of a visible `<label>`, screen readers may not accurately convey the input's purpose. Furthermore, dynamic submit buttons that indicate loading states (like changing text to "Processing...") may not reliably update users using assistive technology unless marked with `aria-live` and `aria-busy`.
+**Action:** Always add an `aria-label` to inputs without visible labels. For submit buttons with dynamic loading text, add `aria-live="polite"` and `aria-busy={isLoading}` to ensure smooth communication of processing status to screen readers.
