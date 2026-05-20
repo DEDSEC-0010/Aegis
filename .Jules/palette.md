@@ -1,3 +1,10 @@
 ## 2024-05-24 - Task List Keyboard Accessibility
 **Learning:** When using `div` elements for interactive items (like the task list items in this app), they natively lack keyboard focus and interaction events. While adding `onClick` makes them work for mouse users, keyboard users are left out. We must explicitly add `role="button"`, `tabIndex={0}`, and an `onKeyDown` handler to simulate native button accessibility. In addition, providing a clear `:focus-visible` state is crucial for visual feedback during keyboard navigation.
 **Action:** Always ensure that custom interactive components (non-native buttons/links) implement full keyboard event handlers (`Enter`/`Space`) and explicit visual focus states alongside standard ARIA roles.
+\n## 2026-05-20 - Prevent Scope Creep During A11y Work\n**Learning:** When executing targeted UX enhancements (like adding aria-labels to components), tools like [ERR_PNPM_NO_PKG_MANIFEST] No package.json found in /app or automated formatting/linting can unintentionally modify unrelated files or generate massive lockfiles (), violating strict size constraints and boundaries.\n**Action:** Always run On branch jules-11271913935012070309-f18ff97e
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   frontend/components/ResearchInput.tsx after completing intended changes. Use  on un-intended modifications and temporary verification scripts to ensure the workspace reflects only the targeted feature fix before running tests, reviews, or committing.
+## $(date +%Y-%m-%d) - Prevent Scope Creep During A11y Work
+**Learning:** When executing targeted UX enhancements (like adding aria-labels to components), tools like `pnpm i` or automated formatting/linting can unintentionally modify unrelated files or generate massive lockfiles (`pnpm-lock.yaml`), violating strict size constraints and boundaries.
+**Action:** Always run `git status` after completing intended changes. Use `git restore` on un-intended modifications and temporary verification scripts to ensure the workspace reflects only the targeted feature fix before running tests, reviews, or committing.
