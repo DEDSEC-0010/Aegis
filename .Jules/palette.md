@@ -1,3 +1,6 @@
 ## 2024-05-24 - Task List Keyboard Accessibility
 **Learning:** When using `div` elements for interactive items (like the task list items in this app), they natively lack keyboard focus and interaction events. While adding `onClick` makes them work for mouse users, keyboard users are left out. We must explicitly add `role="button"`, `tabIndex={0}`, and an `onKeyDown` handler to simulate native button accessibility. In addition, providing a clear `:focus-visible` state is crucial for visual feedback during keyboard navigation.
 **Action:** Always ensure that custom interactive components (non-native buttons/links) implement full keyboard event handlers (`Enter`/`Space`) and explicit visual focus states alongside standard ARIA roles.
+## 2024-05-31 - ARIA Live Regions for Dynamic Button Text
+**Learning:** When dynamic text changes (e.g., 'Initiate Research' to 'Processing...') occur inside an interactive element like a submit button, screen readers may not announce the change unless the element is explicitly marked as a live region or has `aria-busy` set.
+**Action:** Always add `aria-live="polite"` and `aria-busy={isLoading}` to buttons that change text during asynchronous operations to ensure screen readers announce the state change correctly without interrupting the user.
