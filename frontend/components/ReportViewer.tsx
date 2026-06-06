@@ -86,6 +86,8 @@ export default function ReportViewer({ objective, report, taskId, onBack }: Repo
                             className="submit-button"
                             style={{ margin: 0 }}
                             disabled={downloading}
+                            aria-live="polite"
+                            aria-busy={downloading}
                         >
                             {downloading ? '⏳ Generating...' : '📄 Download PDF'}
                         </button>
