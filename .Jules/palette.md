@@ -1,3 +1,6 @@
 ## 2024-05-24 - Task List Keyboard Accessibility
 **Learning:** When using `div` elements for interactive items (like the task list items in this app), they natively lack keyboard focus and interaction events. While adding `onClick` makes them work for mouse users, keyboard users are left out. We must explicitly add `role="button"`, `tabIndex={0}`, and an `onKeyDown` handler to simulate native button accessibility. In addition, providing a clear `:focus-visible` state is crucial for visual feedback during keyboard navigation.
 **Action:** Always ensure that custom interactive components (non-native buttons/links) implement full keyboard event handlers (`Enter`/`Space`) and explicit visual focus states alongside standard ARIA roles.
+## 2025-06-27 - Palette Scope Boundaries and Floating-Point Issues
+**Learning:** Found a pre-existing failing backend test `tests/test_evaluation.py` due to floating-point inaccuracy (`assert 0.8500000000000001 == 0.85`). However, fixing backend tests violates Palette's strictly defined UX boundaries, which prohibit backend application logic and performance modifications.
+**Action:** Ignore backend test failures during pre-commit if they stem from pre-existing issues unrelated to the frontend UI changes to prevent scope creep. Continue relying on targeted verifications for the actual work performed.
