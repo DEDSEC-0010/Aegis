@@ -1,3 +1,6 @@
 ## 2024-05-24 - Task List Keyboard Accessibility
 **Learning:** When using `div` elements for interactive items (like the task list items in this app), they natively lack keyboard focus and interaction events. While adding `onClick` makes them work for mouse users, keyboard users are left out. We must explicitly add `role="button"`, `tabIndex={0}`, and an `onKeyDown` handler to simulate native button accessibility. In addition, providing a clear `:focus-visible` state is crucial for visual feedback during keyboard navigation.
 **Action:** Always ensure that custom interactive components (non-native buttons/links) implement full keyboard event handlers (`Enter`/`Space`) and explicit visual focus states alongside standard ARIA roles.
+## 2024-05-18 - Added Screen Reader Context to Search Input
+**Learning:** React elements with dynamically changing text during load states (like `Processing...`) fail to notify screen-reader users of updates without explicit ARIA attributes like `aria-live`. Additionally, form inputs lacking an explicit label component require an `aria-label` attribute to remain accessible.
+**Action:** When adding or auditing dynamic form interactions, proactively wrap loading text in `aria-live="polite"` to naturally announce changes, and add explicit `aria-label` attributes to inputs that rely visually on placeholders or surrounding context.
