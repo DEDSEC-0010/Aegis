@@ -139,6 +139,13 @@ body {
   opacity: 1;
 }
 
+.sidebar-nav a:focus-visible .nav-icon {
+  opacity: 1;
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
 /* ========== INPUT ========== */
 .research-input-container {
   padding: var(--space-xl);
@@ -184,6 +191,11 @@ body {
 
 .submit-button:hover {
   opacity: 0.8;
+}
+
+.submit-button:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
 }
 
 .submit-button:disabled {
